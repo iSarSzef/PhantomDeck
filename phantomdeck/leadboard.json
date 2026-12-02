@@ -1,0 +1,64 @@
+{
+  "players": [
+    {
+      "name": "petrov",
+      "gamesPlayed": 2,
+      "totalEnemiesDefeated": 4,
+      "totalDamageDealt": 390,
+      "totalCardsScanned": 28,
+      "bestRun": {
+        "enemiesDefeated": 3,
+        "damageDealt": 226,
+        "cardsScanned": 14,
+        "difficulty": "Krupier",
+        "playedAt": "2026-12-01T09:47:00+00:00",
+        "floorReached": 10
+      }
+    },
+    {
+      "name": "ulvex",
+      "gamesPlayed": 1,
+      "totalEnemiesDefeated": 1,
+      "totalDamageDealt": 181,
+      "totalCardsScanned": 14,
+      "bestRun": {
+        "enemiesDefeated": 1,
+        "damageDealt": 181,
+        "cardsScanned": 14,
+        "difficulty": "Krupier",
+        "playedAt": "2026-12-01T09:40:28+00:00",
+        "floorReached": 8
+      }
+    },
+    {
+      "name": "Copilot",
+      "gamesPlayed": 2,
+      "totalEnemiesDefeated": 4,
+      "totalDamageDealt": 398,
+      "totalCardsScanned": 31,
+      "bestRun": {
+        "enemiesDefeated": 2,
+        "damageDealt": 179,
+        "cardsScanned": 16,
+        "difficulty": "Pajac",
+        "playedAt": "2026-12-01T10:15:19+00:00",
+        "floorReached": 10
+      }
+    },
+    {
+      "name": "isaeru",
+      "gamesPlayed": 10,
+      "totalEnemiesDefeated": 20,
+      "totalDamageDealt": 2079,
+      "totalCardsScanned": 168,
+      "bestRun": {
+        "enemiesDefeated": 3,
+        "damageDealt": 416,
+        "cardsScanned": 14,
+        "difficulty": "Pajac",
+        "playedAt": "2026-12-01T10:42:50+00:00",
+        "floorReached": 10
+      }
+    }
+  ]
+}

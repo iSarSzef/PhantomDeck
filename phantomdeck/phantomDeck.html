@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHANTOM DECK — Mroczny Roguelike Karciany</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/game.css?v=20261202-death-effects-1">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-3 md:p-6 relative">
+  <!-- Magiczne drobiny w tle -->
+  <div class="phantom-dust w-2 h-2 bg-purple-500/50" style="top: 12%; left: 10%; animation-delay: 0s;"></div>
+  <div class="phantom-dust w-2.5 h-2.5 bg-rose-500/40" style="top: 24%; right: 14%; animation-delay: 1.6s;"></div>
+  <div class="phantom-dust w-2 h-2 bg-amber-400/45" style="bottom: 20%; left: 18%; animation-delay: 3.1s;"></div>
+  <div class="phantom-dust w-2 h-2 bg-emerald-400/45" style="bottom: 16%; right: 20%; animation-delay: 4.5s;"></div>
+
+  <!-- Główny kontener aplikacji -->
+  <div id="app" class="w-full max-w-[1140px] relative z-10"></div>
+
+  <!-- Toast powiadomień -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- Modal Księgi Rytuałów -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="arcane-panel rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-purple-500/40">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-purple-500/25 bg-[#150f26]">
+        <h2 class="font-arcane text-base md:text-lg text-purple-200 font-bold">📖 Księga Rytuałów — Phantom Deck</h2>
+        <button onclick="closeRulesModal()" class="px-3 py-1 rounded-lg bg-purple-950/70 hover:bg-purple-900 border border-purple-500/30 text-xs font-bold text-purple-200">
+          ✕ Zamknij
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-purple-100/90 leading-relaxed">
+        <div class="bg-[#160f28] border border-purple-500/25 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-arcane text-xs text-purple-300 font-bold">1. Start Wyprawy i Talia (20 kart)</h3>
+          <p>Na start skanujesz <strong>20 unikalnych kart</strong> (bez duplikatów, chyba że kupisz i aktywujesz <strong>Żeton Klonowania 🧬</strong>, który podwaja koszt skanowania do <strong>2🔮</strong>). Przed każdą walką dobierasz <strong>3 karty</strong>. Każdy pokonany przeciwnik zwiększa limit talii o <strong>1 kartę</strong>.</p>
+        </div>
+
+        <div class="bg-[#160f28] border border-purple-500/25 rounded-xl p-3.5 space-y-2">
+          <h3 class="font-arcane text-xs text-purple-300 font-bold">2. Koszt Energii i Surowa Siła Rang</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
+            <div class="bg-[#0b0714] p-2 rounded-lg border border-emerald-500/30">
+              <div class="text-purple-100">Rangi 2 – 4</div>
+              <div class="text-emerald-400 mt-0.5">Koszt: 0.5⚡</div>
+            </div>
+            <div class="bg-[#0b0714] p-2 rounded-lg border border-sky-500/30">
+              <div class="text-purple-100">Rangi 5 – 7</div>
+              <div class="text-sky-400 mt-0.5">Koszt: 1⚡</div>
+            </div>
+            <div class="bg-[#0b0714] p-2 rounded-lg border border-amber-500/30">
+              <div class="text-purple-100">Rangi 8 – J</div>
+              <div class="text-amber-300 mt-0.5">Koszt: 2⚡</div>
+            </div>
+            <div class="bg-[#0b0714] p-2 rounded-lg border border-rose-500/30">
+              <div class="text-purple-100">Rangi Q – A</div>
+              <div class="text-rose-400 mt-0.5">Koszt: 3⚡</div>
+            </div>
+          </div>
+          <p class="text-xs text-purple-200/80">Wartości rang: 2–10 = wartość nominalna, J = 11, Q = 12, K = 13, A = 15.</p>
+        </div>
+
+        <div class="bg-[#160f28] border border-purple-500/25 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-arcane text-xs text-purple-300 font-bold">3. Rola Kolorów (Pik, Kier, Karo, Trefl)</h3>
+          <ul class="space-y-1 text-xs md:text-sm list-disc pl-5">
+            <li><strong class="text-purple-300">Pik (♠) — Mnożnik Ataku:</strong> nie zadaje surowych obrażeń. Każdy Pik mnoży aktualny mnożnik (np. <code>×1.5 · ×1.25 = ×1.875</code>) na kolejny atak. Mnożnik <strong>nie znika na koniec tury</strong> — zużywa się dopiero przy wykonaniu ataku!</li>
+            <li><strong class="text-rose-400">Kier (♥) — Ochrona i Leczenie:</strong> zadaje obrażenia, dodaje Blok oraz leczy HP.</li>
+            <li><strong class="text-amber-300">Karo (♦) — Zasoby i Energia:</strong> zadaje obrażenia, dobiera 1 kartę, daje Złoto oraz <code>+1⚡</code> dla kart od rangi 7 wzwyż.</li>
+            <li><strong class="text-emerald-400">Trefl (♣) — Trucizna i Osłabienie:</strong> zadaje obrażenia, nakłada Truciznę oraz Osłabienie lub Ogłuszenie. Mnożnik obrażeń zwiększa też obrażenia zadawane przez Truciznę.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Podglądu Talii -->
+  <div id="deck-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="arcane-panel rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-purple-500/40">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-purple-500/25 bg-[#150f26]">
+        <h2 id="deck-modal-title" class="font-arcane text-sm md:text-base text-purple-200 font-bold">🃏 Twoja Talia</h2>
+        <button onclick="closeDeckModal()" class="px-3 py-1 rounded-lg bg-purple-950/70 hover:bg-purple-900 border border-purple-500/30 text-xs font-bold text-purple-200">
+          ✕ Zamknij
+        </button>
+      </div>
+      <div id="deck-modal-body" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <script src="js/constants.js?v=20261202-15-floors"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/state.js?v=20261202-15-floors"></script>
+  <script src="js/expedition.js?v=20261201-vampirism"></script>
+  <script src="js/combat.js?v=20261202-run-save"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/ui.js?v=20261202-15-floors"></script>
+</body>
+</html>
